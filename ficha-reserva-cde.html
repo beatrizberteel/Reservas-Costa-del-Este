@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE RESIDENCE - Costa del Este | Ficha de Reserva</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(180deg, #e8f5f0 0%, #f4faf8 100%);
+    padding: 16px;
+    color: #234;
+  }
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #2d9d78 0%, #1e7a5c 100%);
+    color: #fff;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .header p {
+    font-size: 16px;
+    opacity: 0.95;
+    line-height: 1.5;
+  }
+  .header p .linea2 {
+    display: block;
+    margin-top: 4px;
+  }
+  .section {
+    padding: 20px;
+    border-bottom: 1px solid #eef2f0;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e7a5c;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .field {
+    margin-bottom: 14px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #456;
+    margin-bottom: 6px;
+  }
+  .field input[type="text"],
+  .field input[type="date"],
+  .field input[type="number"],
+  .field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1.5px solid #d7e3de;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fafcfb;
+  }
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: #2d9d78;
+    background: #fff;
+  }
+  .field textarea { resize: vertical; min-height: 60px; }
+  .radio-group, .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .radio-option, .checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid #d7e3de;
+    border-radius: 8px;
+    background: #fafcfb;
+    cursor: pointer;
+  }
+  .radio-option input, .checkbox-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #2d9d78;
+  }
+  .radio-option label, .checkbox-option label {
+    font-size: 14px;
+    color: #234;
+    cursor: pointer;
+    flex: 1;
+  }
+  .hint {
+    font-size: 12px;
+    color: #789;
+    margin-top: 4px;
+  }
+  .info-box {
+    background: #eef7f3;
+    border-left: 3px solid #2d9d78;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #345;
+    margin-bottom: 14px;
+  }
+  #pet-note {
+    display: none;
+    margin-top: 12px;
+  }
+  .submit-section {
+    padding: 24px 20px 28px;
+    text-align: center;
+  }
+  .submit-btn {
+    width: 100%;
+    background: #25D366;
+    color: #fff;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .submit-btn:active { opacity: 0.85; }
+  .footer-note {
+    font-size: 12px;
+    color: #789;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+  .error {
+    border-color: #e05252 !important;
+  }
+  .error-msg {
+    color: #e05252;
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>🏡 THE RESIDENCE - Costa del Este</h1>
+    <p>✅ Confirmemos tu reserva<span class="linea2">¡Ya falta muy poco! 😊</span></p>
+  </div>
+
+  <form id="reservaForm">
+
+    <div class="section">
+      <div class="section-title">📅 Estadía</div>
+      <div class="field">
+        <label>Fecha de ingreso *</label>
+        <input type="date" id="fechaIngreso" required>
+      </div>
+      <div class="field">
+        <label>Fecha de salida *</label>
+        <input type="date" id="fechaSalida" required>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🏠 Tipo de Departamento</div>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" name="tipoDepto" id="depto2" value="2 Ambientes" required>
+          <label for="depto2">2 Ambientes</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="tipoDepto" id="depto3" value="3 Ambientes">
+          <label for="depto3">3 Ambientes</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="tipoDepto" id="depto4" value="4 Ambientes">
+          <label for="depto4">4 Ambientes</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">👤 Titular de la reserva</div>
+      <div class="info-box">Si reservan más de un departamento, indicar el nombre y DNI del titular de cada uno.</div>
+      <div class="field">
+        <label>Nombre y apellido *</label>
+        <input type="text" id="titularNombre" required>
+      </div>
+      <div class="field">
+        <label>DNI *</label>
+        <input type="text" id="titularDni" inputmode="numeric" required>
+      </div>
+      <div class="field">
+        <label>Domicilio *</label>
+        <input type="text" id="titularDomicilio" required>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">👨‍👩‍👧‍👦 Otros Huéspedes</div>
+      <div class="field">
+        <label>Cantidad total de personas *</label>
+        <input type="number" id="cantPersonas" min="1" required>
+      </div>
+      <div class="field">
+        <label>Nombre y apellido de todos los huéspedes *</label>
+        <textarea id="listaHuespedes" required></textarea>
+        <p class="hint">Incluir niños y bebés. No es necesario indicar DNI de acompañantes.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">👶 Equipamiento para bebé</div>
+      <div class="checkbox-group">
+        <div class="checkbox-option">
+          <input type="checkbox" id="practicuna" value="Practicuna">
+          <label for="practicuna">Practicuna</label>
+        </div>
+        <div class="checkbox-option">
+          <input type="checkbox" id="sillita" value="Sillita de comer">
+          <label for="sillita">Sillita de comer</label>
+        </div>
+        <div class="checkbox-option">
+          <input type="checkbox" id="noNecesitamos" value="No necesitamos">
+          <label for="noNecesitamos">No necesitamos</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🚗 Vehículo</div>
+      <div class="info-box">Cada departamento tiene confirmado UN ESPACIO GUARDACOCHE FIJO.</div>
+      <div class="checkbox-option" style="margin-bottom:14px;">
+        <input type="checkbox" id="sinAuto">
+        <label for="sinAuto">No viajamos en auto</label>
+      </div>
+      <div id="vehiculoFields">
+        <div class="field">
+          <label>Marca y Modelo *</label>
+          <input type="text" id="vehiculoMarca">
+        </div>
+        <div class="field">
+          <label>Color *</label>
+          <input type="text" id="vehiculoColor">
+        </div>
+        <div class="field">
+          <label>Patente *</label>
+          <input type="text" id="vehiculoPatente">
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🐾 Mascota</div>
+      <p class="hint" style="margin-bottom:12px;">Solo se permite una por departamento, pequeña o mediana, con algunas condiciones y pago de un adicional y un depósito.</p>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" name="mascota" id="mascotaSi" value="Sí" required>
+          <label for="mascotaSi">Sí</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="mascota" id="mascotaNo" value="No">
+          <label for="mascotaNo">No</label>
+        </div>
+      </div>
+      <div class="info-box" id="pet-note">
+        Te enviaremos el Reglamento para Mascotas por WhatsApp.
+      </div>
+    </div>
+
+    <div class="section" style="border-bottom: none;">
+      <div class="info-box" style="background:#eef7f3; border-left-color:#2d9d78; font-size:14px; line-height:1.6;">
+        💚 <strong>¡Muchas gracias!</strong><br>
+        Una vez recibidos estos datos, tu reserva quedará lista para confirmar.<br><br>
+        🌿 Nos encanta acompañarte en cada detalle para que tu estadía en Costa del Este sea cómoda, simple y especial. ¡Los esperamos para disfrutar unos días inolvidables frente al mar! 🌊✨
+      </div>
+    </div>
+
+    <div class="submit-section">
+      <button type="submit" class="submit-btn">
+        📲 Enviar por WhatsApp
+      </button>
+      <button type="button" id="copyBtn" class="submit-btn" style="background:#f0f4f2; color:#1e7a5c; margin-top:10px; border:1.5px solid #cfe0d8;">
+        📋 Copiar mensaje
+      </button>
+      <p class="footer-note">
+        💚 Al apretar "Enviar por WhatsApp" se va a abrir la app con tus datos ya cargados. Solo tenés que confirmar el envío.<br><br>
+        📋 Si no se abre solo, usá "Copiar mensaje" y pegalo manualmente en el chat de WhatsApp.
+      </p>
+    </div>
+
+  </form>
+</div>
+
+<script>
+var WHATSAPP_NUMBER = "5491166425883";
+
+function getFormData() {
+  var fechaIngreso = document.getElementById('fechaIngreso').value;
+  var fechaSalida = document.getElementById('fechaSalida').value;
+  var tipoDepto = document.querySelector('input[name="tipoDepto"]:checked');
+  var titularNombre = document.getElementById('titularNombre').value.trim();
+  var titularDni = document.getElementById('titularDni').value.trim();
+  var titularDomicilio = document.getElementById('titularDomicilio').value.trim();
+  var cantPersonas = document.getElementById('cantPersonas').value;
+  var listaHuespedes = document.getElementById('listaHuespedes').value.trim();
+  var sinAuto = document.getElementById('sinAuto').checked;
+  var vehiculoMarca = document.getElementById('vehiculoMarca').value.trim();
+  var vehiculoColor = document.getElementById('vehiculoColor').value.trim();
+  var vehiculoPatente = document.getElementById('vehiculoPatente').value.trim();
+  var mascota = document.querySelector('input[name="mascota"]:checked');
+
+  if (!fechaIngreso || !fechaSalida || !tipoDepto || !titularNombre || !titularDni || !titularDomicilio ||
+      !cantPersonas || !listaHuespedes || !mascota) {
+    alert('Por favor completá todos los campos obligatorios antes de continuar.');
+    return null;
+  }
+
+  if (!sinAuto && (!vehiculoMarca || !vehiculoColor || !vehiculoPatente)) {
+    alert('Por favor completá los datos del vehículo, o marcá la opción "No viajamos en auto".');
+    return null;
+  }
+
+  var equipamientoBebe = [];
+  if (document.getElementById('practicuna').checked) equipamientoBebe.push('Practicuna');
+  if (document.getElementById('sillita').checked) equipamientoBebe.push('Sillita de comer');
+  if (document.getElementById('noNecesitamos').checked) equipamientoBebe.push('No necesitamos');
+  var equipamientoTexto = equipamientoBebe.length > 0 ? equipamientoBebe.join(', ') : 'No especificado';
+
+  function formatFecha(f) {
+    if (!f) return '';
+    var partes = f.split('-');
+    return partes[2] + '/' + partes[1] + '/' + partes[0];
+  }
+
+  var mensaje = "";
+  mensaje += "🏡 *THE RESIDENCE - Costa del Este*\n";
+  mensaje += "*FICHA DE RESERVA*\n\n";
+  mensaje += "📅 *Estadía*\n";
+  mensaje += "Ingreso: " + formatFecha(fechaIngreso) + "\n";
+  mensaje += "Salida: " + formatFecha(fechaSalida) + "\n\n";
+  mensaje += "🏠 *Tipo de Departamento*\n";
+  mensaje += tipoDepto.value + "\n\n";
+  mensaje += "👤 *Titular de la reserva*\n";
+  mensaje += "Nombre: " + titularNombre + "\n";
+  mensaje += "DNI: " + titularDni + "\n";
+  mensaje += "Domicilio: " + titularDomicilio + "\n\n";
+  mensaje += "👨‍👩‍👧‍👦 *Otros Huéspedes*\n";
+  mensaje += "Cantidad total: " + cantPersonas + "\n";
+  mensaje += "Nombres: " + listaHuespedes + "\n\n";
+  mensaje += "👶 *Equipamiento para bebé*\n";
+  mensaje += equipamientoTexto + "\n\n";
+  mensaje += "🚗 *Vehículo*\n";
+  if (sinAuto) {
+    mensaje += "No viajan en auto\n\n";
+  } else {
+    mensaje += "Marca y Modelo: " + vehiculoMarca + "\n";
+    mensaje += "Color: " + vehiculoColor + "\n";
+    mensaje += "Patente: " + vehiculoPatente + "\n\n";
+  }
+  mensaje += "🐾 *Mascota*\n";
+  mensaje += "¿Viaja con mascota? " + mascota.value + "\n";
+
+  return mensaje;
+}
+
+document.getElementById('sinAuto').addEventListener('change', function() {
+  var vehiculoFields = document.getElementById('vehiculoFields');
+  if (this.checked) {
+    vehiculoFields.style.display = 'none';
+  } else {
+    vehiculoFields.style.display = 'block';
+  }
+});
+
+document.getElementById('mascotaSi').addEventListener('change', function() {
+  document.getElementById('pet-note').style.display = 'block';
+});
+document.getElementById('mascotaNo').addEventListener('change', function() {
+  document.getElementById('pet-note').style.display = 'none';
+});
+
+var WHATSAPP_NUMBER = "5491166425883";
+
+document.getElementById('reservaForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var mensaje = getFormData();
+  if (!mensaje) return;
+
+  var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(mensaje);
+  var link = document.createElement('a');
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+});
+
+document.getElementById('copyBtn').addEventListener('click', function() {
+  var mensaje = getFormData();
+  if (!mensaje) return;
+
+  function fallbackCopy(text) {
+    var textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      alert('¡Mensaje copiado! Ahora pegalo en el chat de WhatsApp con Beatriz.');
+    } catch (err) {
+      alert('No se pudo copiar automáticamente. Seleccioná y copiá el texto manualmente.');
+    }
+    document.body.removeChild(textarea);
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(mensaje).then(function() {
+      alert('¡Mensaje copiado! Ahora pegalo en el chat de WhatsApp con Beatriz.');
+    }).catch(function() {
+      fallbackCopy(mensaje);
+    });
+  } else {
+    fallbackCopy(mensaje);
+  }
+});
+</script>
+
+</body>
+</html>
